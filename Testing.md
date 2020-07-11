@@ -26,7 +26,6 @@ tests_exit()
 
 - **tests_init()** will start up a "remote-controlled" web browser and a local file server(using servr package). 
 By default, `tests_init()` will initialize [phantomjs](http://phantomjs.org/), but you should make sure tests pass on Firefox with `tests_init("firefox")` before pushing changes to GitHub. 
-<br />
 - **tests_run()** runs all tests the on your system. Since it's heavy task to run all tests everytime, you can test a specific thing by passing `filter=""` in `tests_run()`. For example, if you want to test a test `axis-angle-rotate.R`, you would have to run like this: `tests_run(filter = "axis-angle-rotate")`
 
 **Note:** Tests adhere to the [testthat](http://adv-r.had.co.nz/Testing.html) framework and are automagically performed via [TravisCI](https://travis-ci.org/tdhock/animint) everytime we push to GitHub. If you want to simulate those tests locally, simply run `tests_init(); tests_run()`. 
@@ -119,3 +118,5 @@ tests_run(filter="axis-rotate")
 # to run a all renderer tests
 tests_run(filter="renderer")
 ```
+
+If you're facing any problems, feel free to let us know by [creating issues](https://github.com/tdhock/animint2/issues).
