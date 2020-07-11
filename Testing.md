@@ -119,4 +119,12 @@ tests_run(filter="axis-rotate")
 tests_run(filter="renderer")
 ```
 
-If you're facing any problems, feel free to let us know by [creating issues](https://github.com/tdhock/animint2/issues).
+#### Building animint2 package from repo directory.
+In case you're doing any changes in code of animint2 and want to use the same as library, you can do the following.
+- Navigate to the directory where `animint2` is located. for ex: `/projects/` where inside `projects` there is `animint2`.
+- Run the following in cli:
+```r
+R CMD INSTALL animint2
+```
+
+It'll build the package and install in your system.
