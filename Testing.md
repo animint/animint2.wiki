@@ -1,6 +1,18 @@
 ### Installation
 
-Make sure you have the correct versions of the testing software! Working versions of firefox, selenium and RSelenium are listed in [testthat.R](https://github.com/tdhock/animint/blob/master/tests/testthat.R) and the working version of phantomjs is listed in [wercker.yml](https://github.com/tdhock/animint/blob/master/wercker.yml).
+Make sure you have the correct versions of the testing software! 
+We support browser testing with firefox using docker and phantomjs for headless testing.
+You'll be needing these things installed in your system for both modes:
+- RSelenium([v1.7.4](https://github.com/ropensci/RSelenium/releases/tag/v1.7.4))
+- Animint2
+
+For Headless testing:
+- Phantomjs([v2.1.1](https://github.com/ariya/phantomjs/releases/tag/2.1.1))
+
+For Real browser testing:
+- Docker
+- [selenium/standalone-firefox-debug:2.53.0](https://hub.docker.com/layers/selenium/standalone-firefox-debug/2.53.0/images/sha256-37ab374c61ee2477d5d56510d6c845a1005401c9d89cd9434b6a2a908d4f6c2c?context=explore) docker image
+use `docker pull selenium/standalone-firefox-debug:2.53.0` to get it downloaded in your system.
 
 ### Quick start
 
@@ -12,11 +24,12 @@ tests_run()
 tests_exit()
 ```
 
-`tests_init()` will start up a ["remote-controlled" web browser](http://docs.seleniumhq.org/projects/remote-control/) and a local [file server](http://en.wikipedia.org/wiki/File_server). By default, `tests_init()` will initialize [phantomjs](http://phantomjs.org/), but you should make sure tests pass on Firefox with `tests_init("firefox"); tests_run()` before pushing changes to GitHub.
+- **tests_init()** will start up a "remote-controlled" web browser and a local file server(using servr package). 
+By default, `tests_init()` will initialize [phantomjs](http://phantomjs.org/), but you should make sure tests pass on Firefox with `tests_init("firefox")` before pushing changes to GitHub. 
+<br />
+- **tests_run()** runs all tests the on your system. Since it's heavy task to run all tests everytime, you can test a specific thing by passing `filter=""` in `tests_run()`. For example, if you want to test a test `axis-angle-rotate.R`, you would have to run like this: `tests_run(filter = "axis-angle-rotate")`
 
-Tests adhere to the [testthat](http://adv-r.had.co.nz/Testing.html) framework and are automagically performed via [TravisCI](https://travis-ci.org/tdhock/animint) everytime we push to GitHub. If you want to simulate those tests locally, simply run `tests_init(); tests_run()`. 
-
-On Windows machines, these tests work better using Firefox with `tests_init("firefox")`.
+**Note:** Tests adhere to the [testthat](http://adv-r.had.co.nz/Testing.html) framework and are automagically performed via [TravisCI](https://travis-ci.org/tdhock/animint) everytime we push to GitHub. If you want to simulate those tests locally, simply run `tests_init(); tests_run()`. 
 
 ### Testing philosophy
 
@@ -37,34 +50,72 @@ To access the DOM, simulate user behavior, and control the web browser that rend
 
 We have a [collection of functions](https://github.com/tdhock/animint/blob/master/tests/testthat/helper-functions.R) that are reused across the testing suite. For example, `animint2HTML()` is a wrapper around `animint2dir()` that adds the _rendered_ SVG/HTML to the function output. If you write tests, please try to understand and use these functions so we don't re-invent the wheel. 
 
-#### Debugging workflow 1
+#### Debugging workflow:
+Before you start, make sure to check the following things:
+- Installed all needed packages and tools.
+- Have docker image as specified on top of this wiki.
 
-When writing a new test, say 'test-new.R', I suggest this workflow:
+##### For real browser testing:
+- Start docker image.
 
-```r
-tests_init("firefox")
-tests_run(filter = "new")
+For Linux systems: 
+```
+docker run -d --network="host" selenium/standalone-firefox-debug:2.53.0
+```
+For windows and mac:
+```
+docker run -d -p 4444:4444 -p 5900:5900 selenium/standalone-firefox-debug:2.53.0
 ```
 
-If the "new" tests fail, and you want to know why, inject a `browser()` at the point of interest in 'test-new.R', then do:
-
+- Now, Load needed libraries and functions:
+Start R in `animint2/tests` directory then run following-
 ```r
-devtools::load_all()
-tests_run(filter = "new")
-```
-
-This will give you access to the testing environment. If you are using phantomjs, it may be useful to see what's happening with: `remDr$screenshot(display = TRUE)`
-
-#### Debugging workflow 2
-
-Start R in the animint/tests directory, then do
-```r
-library(testthat)
-library(animint)
-library(RSelenium)
-tests_init("firefox")
+library("testthat")
+library("animint2")
+library("RSelenium");library("XML")
 setwd("testthat")
 source("helper-functions.R")
+source("helper-HTML.R")
+source("helper-plot-data.r")
 ```
-then execute whatever code you want in the test-*.R files.
+- Initialize the remote driver:
+```r
+tests_init("firefox")
+```
+You'll get an alert on console to remind you to start docker image(ignore if already done that).
 
+Now you can start testing!
+```r
+# to run all tests
+tests_run() 
+# to run specific
+tests_run(filter="axis-rotate")
+# to run a all renderer tests
+tests_run(filter="renderer")
+```
+To see what's going on browser inside the docker, download any VNC client and then connect to the docker using port `5900` like `localhost:5900` or `127.0.0.1:5900` i.e your localhost `url:5900`.
+You'll be able to see what's going in browser and use firefox browser debugger as well.
+
+##### For headless browser testing:
+
+- Start R in `animint2/tests` directory then run following-
+```r
+library("testthat")
+library("animint2")
+library("RSelenium");library("XML")
+setwd("testthat")
+source("helper-functions.R")
+source("helper-HTML.R")
+source("helper-plot-data.r")
+```
+- Now, run `tests_init()`.
+It'll download and start your phantomjs binary using wdman package.
+- Now you can run tests using `tests_run()`.
+```r
+# to run all tests
+tests_run() 
+# to run specific
+tests_run(filter="axis-rotate")
+# to run a all renderer tests
+tests_run(filter="renderer")
+```
