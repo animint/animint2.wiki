@@ -1,6 +1,6 @@
 ## Web browser on local index.html file is blank?
 
-These days most web browsers have a default setting which blocks execution of JavaScript from local files. 
+The `animint()` function creates a local directory with HTML/JavaScript files to render the data viz, but these days most web browsers have a default setting which blocks execution of JavaScript from local files.
 The easiest way to solve this issue is by enabling local JavaScript execution in your web browser.
 For example in Firefox:
 
