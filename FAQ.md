@@ -14,3 +14,17 @@ Or in Chrome follow this SO answer: https://stackoverflow.com/questions/20748630
 Alternately, if you can't turn on local JavaScript execution in your web browser for some reason, then you can try serving the animint html/JS using a local web server, which should work with any web browser. After rendering, animint2 prints a message which says to try using `servr::httd("path/to/index.html")` which should open a browser window with that URL. (and it should render the animint in that web page, whether or not you switch the privacy.file_unique_origin preference)
 
 Alternatively, instead of using `animint(viz)` which saves/renders on your local computer, you can try `animint2gist(viz)` which saves the viz on GitHub Gist, and renders using bl.ocks.org. Beware that Gist imposes some limits. In March 2016 Gist imposed a maximum of 300 files per gist, and a maximum of 1 megabyte per file. The animint2gist function should stop with an error if your animint exceeds either of these limits. If you run into this problem, you may be able to use the [chunk_vars option](https://rcdata.nau.edu/genomic-ml/animint2-manual/Ch06-other.html#geom-options) to edit the number and size of files produced by animint. Otherwise, try publishing your animint using one of the [other sharing methods](https://rcdata.nau.edu/genomic-ml/animint2-manual/Ch05-sharing.html).
+
+## animint2gist Error Requires authentication
+
+```
+> animint2gist(viz)
+Loading required namespace: gistr
+Error: Requires authentication
+
+  GitHub response headers suggest no or insufficient scopes
+  To create gists you need the `gist` OAuth scope on your token.
+In addition: Warning message:
+In file.remove(vendor.path) :
+  cannot remove file 'C:\Users\th798\AppData\Local\Temp\RtmpIF5jaZ\file3e20462d2234/vendor', reason 'Permission denied'
+```
