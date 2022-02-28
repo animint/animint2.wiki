@@ -28,3 +28,11 @@ In addition: Warning message:
 In file.remove(vendor.path) :
   cannot remove file 'C:\Users\th798\AppData\Local\Temp\RtmpIF5jaZ\file3e20462d2234/vendor', reason 'Permission denied'
 ```
+
+This happens if you have an old version of gistr, https://github.com/ropensci/gistr/issues/83
+To fix you should re-install gistr and then restart R.
+```r
+remotes::install_github("ropensci/gistr")
+## restart R.
+animint2gist(viz) # should work!
+```
