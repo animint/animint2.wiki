@@ -36,3 +36,6 @@ remotes::install_github("ropensci/gistr")
 ## restart R.
 animint2gist(viz) # should work!
 ```
+
+## Animint2gist() produces blank plot/web page?
+
