@@ -37,5 +37,9 @@ remotes::install_github("ropensci/gistr")
 animint2gist(viz) # should work!
 ```
 
-## Animint2gist() produces blank plot/web page?
+## animint2gist() produces blank plot/web page?
+
+If you are having trouble properly loading gists onto the web page, you may be seeing this:
+
+![Screen Shot 2022-04-19 at 11 10 34 PM](https://user-images.githubusercontent.com/76998459/164162325-69e60c76-7ba2-4559-8a52-1354615cab6b.png)
 
