@@ -68,7 +68,7 @@ If these packages (especially other graphics-related ones) become checked/select
 It will either cause your animints to be blank or show this error:
 
 
-![Screen Shot 2022-04-19 at 11 36 34 PM](https://user-images.githubusercontent.com/76998459/164165737-c3c341b0-ab95-4917-afc8-e11d98814d7c.png)
+![Screen Shot 2022-04-19 at 11 40 57 PM](https://user-images.githubusercontent.com/76998459/164166377-71305928-1c52-4590-bd78-03851c40392a.png)
 
 
-As stated previously, simply de-select this in your system library and re-run your code. 
+As stated previously, simply de-select this in your system library and re-run your code. Be sure to check-off other potentially conflicting graphic libraries if the issue persists.
