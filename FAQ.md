@@ -41,6 +41,17 @@ animint2gist(viz) # should work!
 
 If you are having difficulty properly loading gists onto the web page. you may be seeing this when running animint2gist():
 
+
 ![Screen Shot 2022-04-19 at 11 10 34 PM](https://user-images.githubusercontent.com/76998459/164162325-69e60c76-7ba2-4559-8a52-1354615cab6b.png)
 
+
 If other troubleshooting methods have not worked, there may be a library or package conflict from another program that you have run recently. You may have noticed this especially if animint2gist() was previously displaying your animint correctly on bl.ocks.org, but then after you ran code in another program that used a different set of libraries or created another animint that was not properly coded, your previously working animint now loads a blank web page. 
+
+One way to fix this is to first manually deselect the animint2 package in the System Library package list in RStudio. 
+
+![Screen Shot 2022-04-19 at 11 21 23 PM](https://user-images.githubusercontent.com/76998459/164163489-c2cf4ebd-734f-48b0-8901-adde57ff04c7.png)
+
+
+
+If this still doesn't fix the blank web page problem, then deselect any other checked-off packages and re-run the code. I'm not sure if this has been an issue in the past, but I found that I encountered a similar error (blank web page) on a different computer and was able to fix this by reducing library/package conflict.
+ 
