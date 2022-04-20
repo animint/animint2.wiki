@@ -49,9 +49,26 @@ If other troubleshooting methods have not worked, there may be a library or pack
 
 One way to fix this is to first manually deselect the animint2 package in the System Library package list in RStudio. 
 
-![Screen Shot 2022-04-19 at 11 21 23 PM](https://user-images.githubusercontent.com/76998459/164163489-c2cf4ebd-734f-48b0-8901-adde57ff04c7.png)
+
+![Screen Shot 2022-04-19 at 11 24 26 PM](https://user-images.githubusercontent.com/76998459/164163982-5c7a7784-2dbf-4482-b6c5-0b852bb8b155.png)
 
 
 
-If this still doesn't fix the blank web page problem, then deselect any other checked-off packages and re-run the code. I'm not sure if this has been an issue in the past, but I found that I encountered a similar error (blank web page) on a different computer and was able to fix this by reducing library/package conflict.
+If this still doesn't fix the blank web page problem, then deselect other checked-off packages and re-run the code. This should eliminate any extraneous package conflicts. 
+
+
+![Screen Shot 2022-04-19 at 11 26 54 PM](https://user-images.githubusercontent.com/76998459/164164434-bd48465a-8333-4aa8-914d-8e25605c16e5.png)
+
  
+If these packages (especially other graphics-related ones) become checked/selected again by running code from a different program, simply deselect them from the System Library package list. One way to reproduce this library conflict is by re-selecting the ggplot2 package. 
+
+![Screen Shot 2022-04-19 at 11 38 19 PM](https://user-images.githubusercontent.com/76998459/164165983-0acec6c9-692a-4ee2-a855-8c916d0f6f10.png)
+
+
+It will either cause your animints to be blank or show this error:
+
+
+![Screen Shot 2022-04-19 at 11 36 34 PM](https://user-images.githubusercontent.com/76998459/164165737-c3c341b0-ab95-4917-afc8-e11d98814d7c.png)
+
+
+As stated previously, simply de-select this in your system library and re-run your code. 
