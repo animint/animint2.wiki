@@ -6,8 +6,8 @@ For example in Firefox:
 
 - Open up a new tab. Type or paste about:config in the address bar and press Enter.
 - A button appears asking if you accept the risk to change advanced settings. Click that you accept the risk.
-- Type unique in the search box, which will filter the list for words containing this word.
-- Double click the privacy.file_unique_origin preference to switch the value from true to false
+- Type origin in the search box, which will filter the list for words containing this word.
+- Double click the privacy.file_unique_origin or security.fileuri.strict_origin_policy preference (depending on your firefox version) to switch the value from true to false
 
 Or in Chrome follow this SO answer: https://stackoverflow.com/questions/20748630/load-local-javascript-file-in-chrome-for-testing/25107674
 
