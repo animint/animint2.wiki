@@ -3,7 +3,7 @@
 Make sure you have the correct versions of the testing software! 
 We support browser testing with firefox using docker and phantomjs for headless testing.
 You'll be needing these things installed in your system for both modes:
-- RSelenium([v1.7.4](https://github.com/ropensci/RSelenium/releases/tag/v1.7.4))
+- RSelenium([v1.7.4](https://github.com/ropensci/RSelenium/releases/tag/v1.7.4)), `remotes::install_github("ropensci/RSelenium@v1.7.4")`
 - Animint2
 
 For Headless testing:
