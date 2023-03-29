@@ -1,5 +1,7 @@
 [Since March 2023, most examples in the animint-gallery have moved to the NAU rcdata server](https://rcdata.nau.edu/genomic-ml/animint-gallery/).
 
+![animint-gallery](https://user-images.githubusercontent.com/932850/228421946-2c68bbc8-b11c-4312-a6d0-85a960acd0c1.png)
+
 Please add links to animints (and their source code) on this page.
 
 ## plots with explanations
