@@ -11,5 +11,10 @@ For example in Firefox:
 
 Or in Chrome follow this SO answer: https://stackoverflow.com/questions/20748630/load-local-javascript-file-in-chrome-for-testing/25107674
 
+If it still doesn't work out,one workaround is to use Firefox for local rendering.
+
+1. Download and install Firefox: [Firefox Download](https://www.mozilla.org/en-US/firefox/new/)
+2. Follow the steps mentioned above for enabling local JavaScript execution in Firefox.
+
 Alternatively, instead of using `animint(viz)` which saves/renders on your local computer, you can try publishing your animint on the web using one of the [other sharing methods](https://rcdata.nau.edu/genomic-ml/animint2-manual/Ch05-sharing.html) such as GitHub pages.
 
