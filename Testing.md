@@ -97,6 +97,12 @@ You'll be able to see what's going in browser and use firefox browser debugger a
 
 ##### For headless browser testing:
 
+###### Chromote
+
+
+
+###### Phantomjs
+
 - Start R in `animint2/tests` directory then run following-
 ```r
 library("testthat")
