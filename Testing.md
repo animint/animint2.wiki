@@ -7,6 +7,8 @@ You'll be needing these things installed in your system for both modes:
 - Animint2
 
 For Headless testing:
+
+- chromote
 - Phantomjs([v2.1.1](https://github.com/ariya/phantomjs/releases/tag/2.1.1))
 
 For Real browser testing:
