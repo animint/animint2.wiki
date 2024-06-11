@@ -97,7 +97,37 @@ You'll be able to see what's going in browser and use firefox browser debugger a
 
 ##### For headless browser testing:
 
-###### Chromote
+###### chromote
+
+You need to install Chromote package by using:
+
+```r
+install.packages("chromote")
+```
+- Start R in `animint2/tests` directory then run following-
+```r
+library("testthat")
+library("animint2")
+library("RSelenium");library("XML")
+setwd("testthat")
+source("helper-functions.R")
+source("helper-HTML.R")
+source("helper-plot-data.r")
+```
+
+- Now, run `tests_init("chromote")`.
+It'll initialize chromote.
+
+Now you can start testing!
+```r
+# to run all tests
+tests_run() 
+# to run specific
+tests_run(filter="axis-rotate")
+# to run a all renderer tests
+tests_run(filter="renderer")
+```
+To see what's being rendered, open window in your browser and use the url 'http://localhost:4848/animint-htmltest/'.
 
 
 
