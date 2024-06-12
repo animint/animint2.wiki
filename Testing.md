@@ -69,12 +69,11 @@ docker run -d -p 4444:4444 -p 5900:5900 selenium/standalone-firefox-debug:2.53.0
 ```
 
 - Now, Load needed libraries and functions:
-Start R in `animint2/tests` directory then run following-
+Start R in `animint2/tests/testthat` directory then run following-
 ```r
 library("testthat")
 library("animint2")
 library("RSelenium");library("XML")
-setwd("testthat")
 source("helper-functions.R")
 source("helper-HTML.R")
 source("helper-plot-data.r")
@@ -106,12 +105,11 @@ You need to install Chromote package by using:
 ```r
 install.packages("chromote")
 ```
-- Start R in `animint2/tests` directory then run following-
+- Start R in `animint2/tests/testthat` directory then run following-
 ```r
 library("testthat")
 library("animint2")
 library("RSelenium");library("XML")
-setwd("testthat")
 source("helper-functions.R")
 source("helper-HTML.R")
 source("helper-plot-data.r")
