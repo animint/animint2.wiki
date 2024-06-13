@@ -2,7 +2,7 @@
 
 - Mac OS 14.4.1
 
-### Environment used
+### Software used
 
 - RStudio 2024.04.0+735 
 
