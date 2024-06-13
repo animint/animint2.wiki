@@ -16,7 +16,7 @@
 
 - First you need to install RStudio on any operating system which supports it.
 
-- First you need to open RStudio and then install chromote package. It is installed by the line:
+- Then you need to open RStudio and then install chromote package. It is installed by the line:
 
 ```r
 install.packages("chromote")
