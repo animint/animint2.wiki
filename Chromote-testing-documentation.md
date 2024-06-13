@@ -2,7 +2,7 @@
 
 - Mac OS 14.4.1
 
-### Software used
+### Software used for testing
 
 - RStudio 2024.04.0+735 
 
@@ -11,7 +11,10 @@
 - Chromote 0.2.0
 
 
+
 ### Installation
+
+- First you need to install RStudio on any operating system which supports it.
 
 - First you need to open RStudio and then install chromote package. It is installed by the line:
 
