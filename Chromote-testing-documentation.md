@@ -6,6 +6,8 @@
 
 - RStudio 2024.04.0+735 
 
+- Google Chrome Version 126.0.6478.61 (Official Build) (arm64)
+
 ### Packages used
 
 - Chromote 0.2.0
@@ -14,7 +16,7 @@
 
 ### Installation
 
-- First you need to install RStudio on any operating system which supports it.
+- First you need to install RStudio on any operating system which supports it. You also need a chromium based browser like Chrome installed on your system.
 
 - Then you need to open RStudio and then install chromote package. It is installed by the line:
 
