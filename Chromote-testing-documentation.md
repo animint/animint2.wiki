@@ -24,6 +24,12 @@
 install.packages("chromote")
 ```
 
+You also need to install animint2@chromote-testing by using the command
+
+```r
+remotes::install_github('animint/animint2@chromote-testing')
+```
+
 ### Setup
 
 - Navigate to the directory `animint2/tests/testthat` and then run following-
