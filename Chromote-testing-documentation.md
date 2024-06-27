@@ -42,7 +42,7 @@ source("helper-HTML.R")
 source("helper-plot-data.r")
 ```
 
-- Now, run `tests_init("chromote")`.
+- Now, run `tests_init()`.
 It'll initialize chromote.
 
 ### Testing
