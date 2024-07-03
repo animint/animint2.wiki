@@ -16,7 +16,7 @@
 
 ### Installation
 
-- First you need to install RStudio on any operating system which supports it. You also need a chromium based browser like Chrome installed on your system.
+- First you need to install RStudio on any operating system which supports it. You also need Google Chrome installed on your system.
 
 - Then you need to open RStudio and then install chromote package. It is installed by the line:
 
