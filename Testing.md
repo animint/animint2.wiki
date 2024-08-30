@@ -6,7 +6,7 @@ Remote-controlled/headless browser testing is implemented using library(chromote
 
 In [test-compiler-ghpages.R](https://github.com/animint/animint2/blob/master/tests/testthat/test-compiler-ghpages.R) there is a test which requires special permission to delete and create repositories under the [animint-test github organization](https://github.com/animint-test).
 
-### creating a github token for use locally
+### Installing a github token for use locally
 
 On windows the credential manager will by default give you a token, without enough permissions to perform the delete operation. 
 So to create and install a personal access token (not fine-grained, because you probably want access to all of your respositories from your local computer).
@@ -18,7 +18,7 @@ So to create and install a personal access token (not fine-grained, because you 
 
 Then the test case should run locally.
 
-### installing token in github actions
+### Installing token in github actions
 
 In the context of github actions, we use a fine-grained PAT, for security.
 
