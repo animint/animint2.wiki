@@ -15,6 +15,7 @@ So to create and install a personal access token (not fine-grained, because you 
 * Go to https://github.com/settings/tokens/new and check `repo` and `delete_repo`, generate token.
   * Use `gitcreds::gitcreds_delete()` if necessary to remove the old token, then git bash on windows, git push, a window pops up, click token.
   * Or use `credentials::set_github_pat("my-pat")` to set the new one.
+  * Or `Sys.setenv(GITHUB_PAT="your_pat")` in ~/.Rprofile
 
 Then the test case should run locally.
 
