@@ -26,4 +26,3 @@ One example screenshot of customized plot layout-
 
 - Give error if more than one plot is put in the same cell.
 
-- Current implementation of rowspan does not consider that for every rowspan instance from the cells above, we need to make one column less for that row. 
