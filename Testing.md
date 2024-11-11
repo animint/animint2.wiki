@@ -16,6 +16,7 @@ So to create and install a personal access token (not fine-grained, because you 
   * Use `gitcreds::gitcreds_delete()` if necessary to remove the old token, then git bash on windows, git push, a window pops up, click token.
   * Or use `credentials::set_github_pat("my-pat")` to set the new one.
   * Or (on ubuntu this worked for me) set `Sys.setenv(GITHUB_PAT="your_pat", GITHUB_PAT_GITHUB_COM="your_pat")` in ~/.Rprofile, note that setting both environment variables are required. `GITHUB_PAT` is used by `credentials` package (used by `gert`), whereas `GITHUB_PAT_GITHUB_COM` is used by `gitcreds` package (used by `gh`).
+  * for a classic personal access token, try three permissions: repo, workflow, delete_repo.
 
 Then the test case should run locally.
 
