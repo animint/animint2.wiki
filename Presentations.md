@@ -1,6 +1,6 @@
 # 30-60 minute talk
 
-https://docs.google.com/presentation/d/1QQNNjdupQZm34XIsO_nnF-ilnH5R-tRBvG82oL1tOB0/edit#slide=id.g31335e06898_0_19
+https://docs.google.com/presentation/d/1QDwo9x4OM7UKAXffJrny6nSfeytFR0kO5NB-NQEspcE
 
 ## English
 
