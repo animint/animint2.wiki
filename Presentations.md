@@ -21,6 +21,8 @@ Gallery of examples: https://animint.github.io/gallery/
 
 ## French
 
+[Google Slides](https://docs.google.com/presentation/d/1WpRZs9qz9wm1yik_MLj8tIJyWuL5-IBPYKLhOHZ9X4Y/edit?usp=sharing)
+
 Titre : animint2 dans R pour les graphiques intéractifs
 
 Conférencier : Toby Dylan Hocking, Professeur Agrégé, UdeS Département d'Informatique http://tdhock.github.io/
