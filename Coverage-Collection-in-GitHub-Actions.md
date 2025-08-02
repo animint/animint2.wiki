@@ -57,3 +57,7 @@ This job:
 1. Uses covr::codecov() to run all tests with R coverage instrumentation.
 2. Includes both compiler and renderer tests.
 3. Collects and uploads R coverage to Codecov with the flag r.
+
+---
+**Read this to understand how to view and use coverage reports:**  
+[Codecov Guide](https://github.com/animint/animint2/wiki/Understanding-and-Using-Codecov)
