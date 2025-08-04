@@ -20,14 +20,14 @@ Each job runs independently with the environment it needs.
 
 I explored combining R and JS coverage in a single CI job, but it didn’t work due to how `covr::package_coverage()` sets up its environment.
 
-While Chromote does launch inside the covr-instrumented session, it **fails to properly display or run the tests in the browser**. This likely happens because `covr` builds and runs the tests from a **temporary instrumented directory**, which interferes with how Chromote locates and serves files. As a result, **JavaScript coverage isn’t collected**.
+While Chromote does initialize and the renderer tests pass inside the covr-instrumented session (as seen in the R_COVERAGE job), JavaScript coverage isn’t collected properly. This likely happens because covr::package_coverage() runs the tests from a temporary instrumented directory, which interferes with how Chromote serves and tracks JS assets. For instance, the js-coverage.json file was missing at the end of the job when R and JS coverage were combined in single job.
 
 A possible workaround is to run the test suite **twice in the same job** — once under `covr` for R coverage, and once normally for JS. But this would **double the runtime** and slow down the CI process.
 
 ### Using Two Jobs Avoids This Problem
 
 - One job runs all **renderer + compiler tests** with a **fully functional Chromote instance** that correctly captures JS-based coverage.
-- The other job runs the same tests under `covr::package_coverage()`, which **collects R coverage across all test files**, including the renderer tests, without needing Chromote.
+- The other job runs the same tests under `covr::package_coverage()`, which **collects R coverage across all test files**, including the renderer tests.
 
 This setup:
 - Ensures **complete and accurate** coverage collection for both R and JS
