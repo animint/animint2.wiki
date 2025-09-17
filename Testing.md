@@ -23,7 +23,9 @@ So here are the steps to create and install a personal access token (not fine-gr
   * Or (on ubuntu this worked for me) set `Sys.setenv(GITHUB_PAT="your_pat", GITHUB_PAT_GITHUB_COM="your_pat")` in ~/.Rprofile, note that setting both environment variables are required. `GITHUB_PAT` is used by `credentials` package (used by `gert`), whereas `GITHUB_PAT_GITHUB_COM` is used by `gitcreds` package (used by `gh`).
   * If you get a GitHub API error (401) bad credentials, that probably means your token is expired.
 
-Then the test case should run locally.
+Then you should be able to run `animint2pages()`!
+
+And if you asked for permissions on the animint-test org, you should be able to run the ghpages test case locally.
 
 ### Installing token in github actions
 
