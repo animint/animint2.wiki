@@ -8,7 +8,10 @@ In [test-compiler-ghpages.R](https://github.com/animint/animint2/blob/master/tes
 
 ### Installing a github token for use locally
 
-On windows the credential manager will by default give you a token, without enough permissions to perform the delete operation. 
+Sometimes we need to create and install a github token on our local computer.
+
+* On Linux we do not have a credential manager, so we need a token to use `animint2pages()` to publish a data viz to a github repo.
+* On windows the credential manager will by default give you a token, without enough permissions to perform the delete repo operation (necessary for running the `animint2pages` [test cases](https://github.com/animint/animint2/blob/master/tests/testthat/test-compiler-ghpages.R#L40)). 
 So to create and install a personal access token (not fine-grained, because you probably want access to all of your respositories from your local computer).
 
 * First you need to become a member of the animint-test org (ask tdhock).
