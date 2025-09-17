@@ -15,13 +15,13 @@ Sometimes we need to create and install a github token on our local computer.
 
 So here are the steps to create and install a personal access token (not fine-grained, because you probably want access to all of your respositories from your local computer):
 
-* First you need to become a member of the animint-test org (ask tdhock).
-* Go to https://github.com/settings/tokens/new and check `repo` and `delete_repo`, generate token.
+* If you want to run the `animint2pages` test cases locally, you need to be a member of [the animint-test org](https://github.com/orgs/animint-test/people) (ask tdhock).
+* Otherwise if you just want to use `animint2pages()` to publish your data viz on github Pages, then you do not need any special permission, just follow the steps below.
+* Go to https://github.com/settings/tokens/new and check `workflow`, `repo` and `delete_repo`, then click generate token.
   * Use `gitcreds::gitcreds_delete()` if necessary to remove the old token, then git bash on windows, git push, a window pops up, click token.
   * Or use `credentials::set_github_pat("my-pat")` to set the new one (a window may pop up, click token, then paste token).
   * Or (on ubuntu this worked for me) set `Sys.setenv(GITHUB_PAT="your_pat", GITHUB_PAT_GITHUB_COM="your_pat")` in ~/.Rprofile, note that setting both environment variables are required. `GITHUB_PAT` is used by `credentials` package (used by `gert`), whereas `GITHUB_PAT_GITHUB_COM` is used by `gitcreds` package (used by `gh`).
   * If you get a GitHub API error (401) bad credentials, that probably means your token is expired.
-  * for a classic personal access token, try three permissions: repo, workflow, delete_repo.
 
 Then the test case should run locally.
 
